@@ -1,0 +1,20 @@
+-- سكريبت إنشاء قاعدة بيانات وجدول حجز صالات السينما
+CREATE DATABASE CinemaDB;
+GO
+USE CinemaDB;
+GO
+
+CREATE TABLE CinemaShows (
+    ShowID INT IDENTITY(101,1) PRIMARY KEY,     -- أكواد العروض تبدأ من 101
+    MovieTitle NVARCHAR(200) NOT NULL,         -- اسم الفيلم المعروض
+    HallNumber INT NOT NULL,                   -- رقم صالة العرض (1, 2, 3...)
+    AvailableSeats INT NOT NULL,               -- المقاعد المتبقية المتاحة للحجز
+    Price DECIMAL(18,2) NOT NULL DEFAULT 0.00  -- سعر التذكرة الموحد للعرض
+);
+GO
+
+-- جدولة أفلام تجريبية في الصالات (الأفلام الحالية في السينمات)
+INSERT INTO CinemaShows (MovieTitle, HallNumber, AvailableSeats, Price) VALUES 
+(N'Avatar: The Way of Water', 1, 150, 120.00),
+(N'The Dark Knight Rises', 3, 0, 90.00); -- صالة ممتلئة تماماً لتجربة قفل الحجز
+GO
